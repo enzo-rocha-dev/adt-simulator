@@ -1,0 +1,77 @@
+/* Every color, size and font is defined here. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  color-scheme: light dark;
+
+    --gray-0: #ffffff;
+  --gray-50: #f7f7f7;
+  --gray-100: #ededed;
+  --gray-200: #dcdcdc;
+  --gray-300: #c2c2c2;
+  --gray-400: #a3a3a3;
+  --gray-500: #7a7a7a;
+  --gray-600: #565656;
+  --gray-700: #3d3d3d;
+  --gray-800: #292929;
+  --gray-900: #1b1b1b;
+  --gray-950: #111111;
+
+    --bg: light-dark(var(--gray-0), var(--gray-950));
+  --surface: light-dark(var(--gray-50), var(--gray-900));
+  --surface-strong: light-dark(var(--gray-100), var(--gray-800));
+  --border: light-dark(var(--gray-200), var(--gray-700));
+  --border-strong: light-dark(var(--gray-500), var(--gray-500));
+  --text: light-dark(var(--gray-950), var(--gray-100));
+  --text-muted: light-dark(var(--gray-600), var(--gray-400));
+  --action: light-dark(var(--gray-950), var(--gray-100));
+  --action-hover: light-dark(var(--gray-700), var(--gray-300));
+  --on-action: light-dark(var(--gray-0), var(--gray-950));
+    --blue: light-dark(#003d99, #cfe3ff);
+  --blue-bg: light-dark(#b3d4ff, #0b4299);
+  --blue-fill: #1f7aff;
+  --green: light-dark(#005c2e, #c4ffdd);
+  --green-bg: light-dark(#a6f5c5, #05663a);
+  --green-fill: #00c271;
+  --yellow: light-dark(#5c3f00, #fff0b8);
+  --yellow-bg: light-dark(#ffd83d, #755200);
+  --yellow-fill: #ffbb00;
+  --red: light-dark(#8f0d0d, #ffd9d6);
+  --red-bg: light-dark(#ffb8b3, #9e1c1c);
+  --red-fill: #ff3d47;
+
+    --chart-1: light-dark(#1f7aff, #2f86ff);
+  --chart-2: light-dark(#ff7a00, #e66a00);
+  --chart-3: light-dark(#00a86b, #00a86b);
+  --chart-4: light-dark(#8b46ff, #9558ff);
+  --chart-5: light-dark(#e8a400, #bd8800);
+  --chart-6: light-dark(#f0307a, #f0307a);
+  --backdrop: rgb(0 0 0 / 0.55);
+
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font);
+  --font-code: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+
+    --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+    --radius: 6px;
+  --control: 44px;
+  --header: 60px;
+  --content: 840px;
+  --speed: 180ms;
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }

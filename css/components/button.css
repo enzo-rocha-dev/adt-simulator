@@ -1,0 +1,25 @@
+/* Buttons. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  transition: background-color var(--speed), border-color var(--speed);
+  background: transparent;
+  color: var(--text);
+  font: 500 var(--text-md) / 1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--speed);
+}
+.btn:hover { background: var(--surface-strong); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary { background: var(--action); border-color: var(--action); color: var(--on-action); }
+.btn-primary:hover { background: var(--action-hover); }
+.btn-ghost { border-color: transparent; }
+.btn-icon { width: var(--control); padding: 0; flex: none; border-color: transparent; font-size: 1.2rem; }

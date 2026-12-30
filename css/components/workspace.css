@@ -1,0 +1,35 @@
+/* Workspace: controls, diagram and text editor. */
+.app { --content: 1400px; }
+.content { padding-block: var(--space-4); }
+.content h1 { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+.content h2 { font-size: var(--text-md); margin: var(--space-4) 0 var(--space-2); }
+.content h2:first-child { margin-top: 0; }
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(250px, 290px) minmax(0, 1fr) minmax(250px, 320px);
+  gap: var(--space-4);
+  align-items: start;
+}
+/* Diagram and text stay on screen while the controls scroll with the page */
+.canvas, .editor { position: sticky; top: calc(var(--header) + var(--space-4)); height: max(480px, 100dvh - var(--header) - 2 * var(--space-4)); }
+.controls .field { margin-bottom: var(--space-2); }
+/* Buttons in pairs with the same size; a lone last one takes the whole line */
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-bottom: var(--space-2); }
+.actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); align-items: end; }
+.controls .check { display: flex; }
+.hint { font-size: var(--text-sm); color: var(--text-muted); margin: var(--space-2) 0; }
+.status { font-size: var(--text-sm); padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--surface-strong); margin-top: var(--space-2); }
+.log { font-size: var(--text-sm); max-height: 200px; overflow: auto; border-left: 2px solid var(--border); padding-left: var(--space-2); color: var(--text-muted); }
+
+.editor { display: flex; flex-direction: column; }
+.editor textarea { flex: 1; min-height: 200px; resize: none; font: var(--text-sm) / 1.5 var(--font-code); }
+.error { color: var(--red); font-size: var(--text-sm); min-height: 24px; }
+
+@media (max-width: 1099px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .canvas, .editor { position: static; height: auto; }
+  .canvas { height: 70dvh; }
+  .editor textarea { min-height: 260px; }
+}

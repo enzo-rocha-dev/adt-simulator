@@ -1,0 +1,22 @@
+/* Form fields. */
+.field { display: grid; gap: var(--space-1); align-content: start; }
+.field label, .field-label { font-weight: 500; font-size: var(--text-sm); }
+.field .check { font-weight: 400; font-size: var(--text-md); }
+.input {
+  width: 100%;
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--text-md) / 1.4 var(--font);
+}
+.input::placeholder { color: var(--text-muted); }
+.field-help { font-size: var(--text-sm); color: var(--text-muted); }
+
+.field-error .input { border: 2px solid var(--text); }
+.field-error .field-help { color: var(--text); font-weight: 600; }
+
+.check { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--control); cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--action); }

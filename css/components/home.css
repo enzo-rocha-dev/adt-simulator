@@ -1,0 +1,6 @@
+/* Home: explanation of the simulator. */
+.home { max-width: var(--content); width: 100%; margin-inline: auto; max-inline-size: 840px; }
+.home h2 { margin-top: var(--space-8); }
+.home ol, .home ul { padding-left: var(--space-6); }
+.home li { margin-bottom: var(--space-2); }
+.home h3 a { display: inline-flex; align-items: center; min-height: var(--control); }

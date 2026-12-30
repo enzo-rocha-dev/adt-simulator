@@ -1,0 +1,22 @@
+/* Header: project name, structure tabs and theme button. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  min-height: var(--header);
+  padding: var(--space-2) var(--space-8);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.header-logo { width: 28px; height: 28px; object-fit: contain; vertical-align: middle; margin-right: var(--space-2); }
+.header-title { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.header [data-theme-toggle] { margin-left: auto; }
+
+@media (max-width: 899px) {
+  .header { position: static; padding-inline: var(--space-4); }
+}

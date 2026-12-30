@@ -1,0 +1,20 @@
+/* Tabs: one per structure, always visible. */
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.tab {
+  display: flex;
+  align-items: center;
+  min-height: var(--control);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.tab:hover { background: var(--surface-strong); color: var(--text); }
+.tab[aria-current="page"] { background: var(--action); color: var(--on-action); font-weight: 600; }
+
+/* On narrow screens the tabs take their own line, two by two */
+@media (max-width: 899px) {
+  .tabs { order: 1; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab:first-child { grid-column: 1 / -1; }
+  .tab { justify-content: center; text-align: center; border: 1px solid var(--border); }
+}

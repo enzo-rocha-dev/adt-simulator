@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADT Simulator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <a class="header-title" href="#home">ADT Simulator</a>
+    <nav class="tabs" aria-label="Structures">
+      <a class="tab" href="#home">Home</a>
+      <a class="tab" href="#bst">Binary search tree</a>
+      <a class="tab" href="#avl">AVL tree</a>
+      <a class="tab" href="#mway">m-way search tree</a>
+      <a class="tab" href="#graph">Graph</a>
+    </nav>
+    <button class="btn btn-icon" type="button" data-theme-toggle aria-label="Toggle theme"><span class="material-symbols-outlined" aria-hidden="true">dark_mode</span></button>
+  </header>
+
+  <div class="app-body">
+
+    <main class="content">
+      <section class="home" id="homePage">
+        <h1>How the simulator works</h1>
+        <p>ADT Simulator is a tool for studying abstract data types. You build a structure, run an operation on it and follow each step on the diagram and in the history.</p>
+
+        <h2>Steps</h2>
+        <ol>
+          <li>Choose a structure in the tabs at the top.</li>
+          <li>Add values, or vertices and edges, in the controls.</li>
+          <li>Run a search or a traversal. The diagram shows one step at a time, and Speed changes the pace.</li>
+          <li>Read the History, which records each comparison, rotation or distance update.</li>
+        </ol>
+
+        <h2>What is in each tab</h2>
+        <div class="grid">
+          <div>
+            <h3><a href="#bst">Binary search tree</a></h3>
+            <p>Insert, delete and search numbers. Pre-order, in-order, post-order and level-order traversals.</p>
+          </div>
+          <div>
+            <h3><a href="#avl">AVL tree</a></h3>
+            <p>The same operations on a self-balancing tree. Each node shows its balance factor (bf), and rotations are recorded.</p>
+          </div>
+          <div>
+            <h3><a href="#mway">m-way search tree</a></h3>
+            <p>Insert and search numbers. The order m, from 2 to 10, sets how many keys fit in a node (m − 1).</p>
+          </div>
+          <div>
+            <h3><a href="#graph">Graph</a></h3>
+            <p>Directed or undirected, weighted or not. BFS, DFS, Dijkstra and Bellman-Ford.</p>
+          </div>
+        </div>
+
+        <h2>Colors on the diagram</h2>
+        <ul>
+          <li><span class="tag tag-blue">Blue</span> visited nodes and the edges used.</li>
+          <li><span class="tag tag-yellow">Yellow</span> the current node, or the value found or just inserted.</li>
+        </ul>
+
+        <h2>Diagram text and image</h2>
+        <p>The Diagram (Mermaid) panel describes the diagram in Mermaid syntax. You can copy it, edit it and use Apply text to rebuild the structure. Download SVG saves the diagram as an image.</p>
+      </section>
+
+      <div class="workspace" id="workspace" hidden>
+        <section class="controls" id="panel" aria-label="Controls"></section>
+
+        <section class="canvas" aria-label="Diagram">
+          <div class="stage">
+            <svg id="cv"><defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse">
+                <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs><g id="world"></g></svg>
+            <div class="empty" id="empty">Insert an element in the controls to get started.</div>
+          </div>
+          <div class="toolbar">
+            <label>Speed <input type="range" id="spd" min="100" max="1500" step="100" value="900" aria-label="Animation speed"></label>
+            <button class="btn" type="button" id="resetLayout" title="Discard dragged positions">Rearrange</button>
+            <button class="btn" type="button" id="fit">Center</button>
+            <button class="btn" type="button" id="dlsvg">Download SVG</button>
+          </div>
+        </section>
+
+        <section class="editor">
+          <h2>Diagram (Mermaid)</h2>
+          <p class="hint">Copy, edit and apply. <code>%% pos id x y</code> lines store where each node is.</p>
+          <textarea class="input" id="code" spellcheck="false" aria-label="Diagram text"></textarea>
+          <div class="error" id="err" role="alert"></div>
+          <div class="actions">
+            <button class="btn" type="button" id="apply">Apply text</button>
+            <button class="btn" type="button" id="copy">Copy</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- The data comes from js/config.js -->
+  <footer class="footer">
+    <div>
+      <div class="footer-name" data-optional>Developed by: <span data-text="author">Enzo Rocha</span></div>
+      <div class="muted" data-text="about">Computer Science student at USP</div>
+      <div class="footer-links">
+        <a data-link="linkedin" href="https://www.linkedin.com/in/enzoeliasrocha/"><span class="bi bi-linkedin"></span>LinkedIn</a>
+        <a data-link="github" href="https://github.com/enzo-rocha-dev"><span class="bi bi-github"></span>GitHub</a>
+      </div>
+    </div>
+    <a class="footer-repo" data-link="repository" href="https://github.com/enzo-rocha-dev/adt-simulator">
+      <span class="bi bi-github"></span>
+      <span>Collaborate on the project at <strong data-text="repository">github.com/enzo-rocha-dev/adt-simulator</strong></span>
+    </a>
+  </footer>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/algorithms.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

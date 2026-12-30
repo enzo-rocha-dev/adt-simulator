@@ -1,0 +1,4 @@
+/* Tags: color names used on the diagram. */
+.tag { display: inline-flex; align-items: center; padding: 2px var(--space-2); border-radius: var(--radius); font-size: var(--text-sm); font-weight: 500; }
+.tag-blue { background: var(--blue-bg); color: var(--blue); }
+.tag-yellow { background: var(--yellow-bg); color: var(--yellow); }

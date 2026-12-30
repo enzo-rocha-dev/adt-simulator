@@ -1,0 +1,15 @@
+# System and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.stackdump
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings
+.claude/settings.local.json
